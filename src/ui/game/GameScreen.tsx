@@ -51,6 +51,14 @@ export function GameScreen(props: GameScreenProps) {
   const [hud, setHud] = useState<HudState>(() => hudSnapshot(battle));
   const [fps, setFps] = useState(0);
   const [tutorial, setTutorial] = useState(!!props.tutorial);
+  const [rotateHint, setRotateHint] = useState(
+    () => window.matchMedia('(orientation: portrait) and (pointer: coarse)').matches,
+  );
+  useEffect(() => {
+    if (!rotateHint) return;
+    const id = setTimeout(() => setRotateHint(false), 4000);
+    return () => clearTimeout(id);
+  }, [rotateHint]);
   const touch = touchEnabled(props.settings);
   const inputs = useMemo(() => battle.players.map(() => new PlayerInput()), [battle]);
   const pausedRef = useRef(false);
@@ -239,6 +247,11 @@ export function GameScreen(props: GameScreenProps) {
         </>
       )}
       {props.settings.showFps && <div class="game__fps">{fps} FPS</div>}
+      {rotateHint && !tutorial && (
+        <div class="rotate-hint" onClick={() => setRotateHint(false)}>
+          ⟳ {t('rotate.hint')}
+        </div>
+      )}
       {tutorial && (
         <div class="overlay">
           <div class="dialog">

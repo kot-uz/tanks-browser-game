@@ -4,6 +4,7 @@ import type { GameEvent } from '../game/entities';
 import { t } from '../i18n';
 import { processBattle } from '../meta/after-battle';
 import { createBattle, type Launch } from '../meta/launch';
+import type { Settings } from '../meta/settings';
 import { ToastHost } from './common';
 import { GameScreen } from './game/GameScreen';
 import { PwaBanner } from './PwaBanner';
@@ -13,6 +14,7 @@ import { Hangar } from './screens/Hangar';
 import { MainMenu } from './screens/MainMenu';
 import { Achievements, Coop, Survival } from './screens/Modes';
 import { Results } from './screens/Results';
+import { SettingsScreen } from './screens/SettingsScreen';
 import { TechTree } from './screens/TechTree';
 import { getProfile, initStore, isReady, updateProfile, updateSettings, useStore } from './store';
 import { useLang } from './useLang';
@@ -28,6 +30,7 @@ function battleTitle(launch: Launch): string {
 export interface AppHooks {
   onEvents?: (events: readonly GameEvent[]) => void;
   onScreen?: (route: Route) => void;
+  onSettings?: (settings: Settings) => void;
 }
 
 export function App({ hooks }: { hooks?: AppHooks }) {
@@ -44,6 +47,10 @@ export function App({ hooks }: { hooks?: AppHooks }) {
     hooks?.onScreen?.(route);
     window.scrollTo(0, 0);
   }, [route, hooks]);
+
+  useEffect(() => {
+    hooks?.onSettings?.(settings);
+  }, [settings, hooks]);
 
   const go = (r: Route) => setRoute(r);
 
@@ -71,6 +78,9 @@ export function App({ hooks }: { hooks?: AppHooks }) {
       break;
     case 'achievements':
       screen = <Achievements go={go} />;
+      break;
+    case 'settings':
+      screen = <SettingsScreen go={go} />;
       break;
     case 'results':
       screen = <Results summary={route.summary} go={go} />;
