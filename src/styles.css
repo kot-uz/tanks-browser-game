@@ -1530,3 +1530,131 @@ body {
     opacity: 0;
   }
 }
+
+/* Редактор */
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.editor__field {
+  position: sticky;
+  top: 72px;
+}
+
+.editor__canvas {
+  display: block;
+  width: min(100%, calc(100dvh - 110px));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.editor__side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.brushes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.brush {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.brush--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.brush__swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.text-input {
+  width: min(200px, 55%);
+  min-height: 38px;
+  padding: 0 10px;
+  font: inherit;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.code-area {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  font:
+    12px/1.4 ui-monospace,
+    monospace;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  word-break: break-all;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.map-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.map-row__name {
+  flex: 1;
+  min-height: 38px;
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.map-row--active .map-row__name {
+  border-color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .editor {
+    grid-template-columns: 1fr;
+  }
+  .editor__field {
+    position: static;
+  }
+  .editor__canvas {
+    width: 100%;
+  }
+}

@@ -15,6 +15,7 @@ import { MainMenu } from './screens/MainMenu';
 import { Achievements, Coop, Survival } from './screens/Modes';
 import { Results } from './screens/Results';
 import { SettingsScreen } from './screens/SettingsScreen';
+import { Editor } from './screens/Editor';
 import { TechTree } from './screens/TechTree';
 import { getProfile, initStore, isReady, updateProfile, updateSettings, useStore } from './store';
 import { useLang } from './useLang';
@@ -78,6 +79,9 @@ export function App({ hooks }: { hooks?: AppHooks }) {
       break;
     case 'achievements':
       screen = <Achievements go={go} />;
+      break;
+    case 'editor':
+      screen = <Editor go={go} />;
       break;
     case 'settings':
       screen = <SettingsScreen go={go} />;
