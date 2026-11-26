@@ -170,7 +170,7 @@ export function generateMap(seed: number, theme: MapTheme): Uint8Array {
       },
     ];
 
-    const target = Math.round(7 * 11 * w.density * 0.28);
+    const target = Math.round(7 * 11 * w.density * 0.72);
     for (let i = 0; i < target; i++) {
       const tx = rng.int(7);
       const ty = 1 + rng.int(10);
