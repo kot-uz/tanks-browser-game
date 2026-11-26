@@ -69,3 +69,13 @@ export function onLangChange(listener: (lang: Lang) => void): () => void {
 export function t(key: MessageKey, params?: Record<string, string | number>): string {
   return translate(current, key, params);
 }
+
+/** Строка из данных с переводами ({ ru, en }). */
+export function loc(value: { ru: string; en: string }): string {
+  return value[current];
+}
+
+/** Число с разделением разрядов по текущему языку. */
+export function num(value: number): string {
+  return Math.round(value).toLocaleString(current === 'ru' ? 'ru-RU' : 'en-US');
+}

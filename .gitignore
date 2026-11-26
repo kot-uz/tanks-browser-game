@@ -5,3 +5,6 @@ coverage/
 *.md
 !README.md
 plans/
+test-results/
+playwright-report/
+.shot.mjs

@@ -133,3 +133,436 @@ body {
   font-size: 12px;
   color: var(--text-muted);
 }
+
+/* ---------- Общие элементы ---------- */
+.btn--secondary {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+}
+
+.btn--danger {
+  color: #fff;
+  background: #b3412f;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 10, 14, 0.66);
+  backdrop-filter: blur(3px);
+}
+
+.dialog {
+  width: min(380px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 20px;
+  background: #1c2129;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.dialog h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.dialog__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tutorial-list {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- Экран боя ---------- */
+.game {
+  position: fixed;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.game__field {
+  position: absolute;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+.game__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.game__panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.game__panel--top {
+  justify-content: flex-end;
+  padding-bottom: 4px;
+}
+
+.game__panel--bottom {
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 8px;
+}
+
+.game__touch-row {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 150px;
+}
+
+/* Портрет: HUD игрока - полосы сверху, снаряды и расходники в одну строку. */
+.hud-player.hud-player--compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.hud-player--compact .hud-bars,
+.hud-player--compact .hud-player__label {
+  grid-column: 1 / -1;
+}
+
+.game__players {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.game__panel--bottom:not(.game__panel--touch) .game__players {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.game__touch-left,
+.game__touch-right {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 130px;
+}
+
+.game__panel--left .game__touch-left,
+.game__panel--right .game__touch-right {
+  flex: 1 1 auto;
+}
+
+.game__touch-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game__fps {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font:
+    600 11px ui-monospace,
+    monospace;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* HUD: статус */
+.hud-status {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 44px 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.hud-status--compact {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 6px 44px 6px 10px;
+}
+
+.hud-status__title {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-status__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hud-chip--enemy {
+  color: #ff7b70;
+}
+.hud-chip--p1 {
+  color: #f3c64a;
+}
+.hud-chip--p2 {
+  color: #5fd3c6;
+}
+.hud-chip--freeze {
+  color: #9fd8ff;
+}
+.hud-chip--fort {
+  color: #c4ccd6;
+}
+
+.hud-queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 10px);
+  gap: 4px;
+}
+
+.hud-queue__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(255, 123, 112, 0.6);
+}
+
+.hud-pause {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.hud-status:not(.hud-status--compact) .hud-pause {
+  top: 8px;
+  transform: none;
+}
+
+/* HUD: игрок */
+.hud-player {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.hud-player--compact {
+  padding: 8px;
+  gap: 6px;
+}
+
+.hud-player__label {
+  font-weight: 700;
+  font-size: 13px;
+}
+.hud-player__label--p1 {
+  color: #f3c64a;
+}
+.hud-player__label--p2 {
+  color: #5fd3c6;
+}
+
+.hud-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bar {
+  position: relative;
+  height: 16px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+}
+
+.bar--thin {
+  height: 6px;
+}
+
+.bar__fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.bar__fill--hp {
+  background: linear-gradient(90deg, #5fbf48, #8fdc5c);
+}
+.bar__fill--low {
+  background: linear-gradient(90deg, #e2672f, #ffb347);
+}
+.bar__fill--reload {
+  background: #c99a2e;
+}
+.bar__fill--ready {
+  background: #f3c64a;
+}
+
+.bar__text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.hud-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shell-btn,
+.cons-btn {
+  flex: 1 1 0;
+  min-width: 40px;
+  min-height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 3px 4px;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.shell-btn__name {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.shell-btn__count,
+.cons-btn__count {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.shell-btn--active {
+  border-color: #f3c64a;
+  background: rgba(243, 198, 74, 0.16);
+}
+.shell-btn--apcr .shell-btn__name {
+  color: #9fdcff;
+}
+.shell-btn--he .shell-btn__name {
+  color: #ffb070;
+}
+.shell-btn--cp .shell-btn__name {
+  color: #d0d6de;
+}
+
+.cons-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.hud-player--compact .shell-btn,
+.hud-player--compact .cons-btn {
+  min-height: 34px;
+}
+
+/* Сенсорное управление */
+.joystick-zone {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.joystick-base {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+.joystick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.fire-btn {
+  display: grid;
+  place-items: center;
+  color: #1a1206;
+  background: radial-gradient(circle at 35% 30%, #ffd977, #e0a422);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.fire-btn--down {
+  transform: scale(0.94);
+  filter: brightness(1.1);
+}
