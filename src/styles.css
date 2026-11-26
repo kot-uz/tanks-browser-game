@@ -1,0 +1,135 @@
+:root {
+  --bg: #14181f;
+  --surface: rgba(20, 24, 31, 0.82);
+  --text: #e8ecf2;
+  --text-muted: #8a94a6;
+  --accent: #7fb24a;
+  --accent-text: #0e1a05;
+  --border: rgba(255, 255, 255, 0.12);
+  --radius: 12px;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+}
+
+.screen {
+  position: relative;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.field-host {
+  position: absolute;
+  inset: 16px;
+}
+
+.field-canvas {
+  position: absolute;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.menu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(320px, calc(100% - 32px));
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+.menu__title {
+  margin: 0;
+  font-size: clamp(28px, 7vw, 40px);
+  letter-spacing: 0.02em;
+}
+
+.menu__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  min-height: 48px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.menu__lang {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  min-width: 48px;
+  min-height: 36px;
+  font: inherit;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip--active {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.menu__version {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
