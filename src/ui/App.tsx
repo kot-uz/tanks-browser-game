@@ -1,79 +1,123 @@
-import { useState } from 'preact/hooks';
-import { Battle, queueSource } from '../game/battle';
-import { LANGS, setLang, t } from '../i18n';
-import { enemyNationFor, levelEnemies, levelInfo, levelMap } from '../levels/campaign';
-import { getTank } from '../meta/data/tanks';
-import { buildSpec, stockConfig } from '../meta/loadout';
-import { loadSettings } from '../meta/settings';
-import { FieldCanvas } from './FieldCanvas';
+import { useEffect, useState } from 'preact/hooks';
+import type { Battle } from '../game/battle';
+import type { GameEvent } from '../game/entities';
+import { t } from '../i18n';
+import { processBattle } from '../meta/after-battle';
+import { createBattle, type Launch } from '../meta/launch';
+import { ToastHost } from './common';
 import { GameScreen } from './game/GameScreen';
+import { PwaBanner } from './PwaBanner';
+import type { Route } from './routes';
+import { Campaign } from './screens/Campaign';
+import { Hangar } from './screens/Hangar';
+import { MainMenu } from './screens/MainMenu';
+import { Achievements, Coop, Survival } from './screens/Modes';
+import { Results } from './screens/Results';
+import { TechTree } from './screens/TechTree';
+import { getProfile, initStore, isReady, updateProfile, updateSettings, useStore } from './store';
 import { useLang } from './useLang';
 
-function makeLevelBattle(n: number): Battle {
-  const info = levelInfo(n);
-  const tank = getTank('ms1');
-  return new Battle({
-    seed: n * 1000 + (Date.now() % 1000),
-    map: levelMap(n),
-    players: [
-      {
-        spec: buildSpec(tank, stockConfig(tank)),
-        consumables: { repair: 1, smoke: 1, adrenaline: 1 },
-      },
-    ],
-    lives: 3,
-    enemies: queueSource(levelEnemies(info, enemyNationFor(tank.nation), n)),
-    maxEnemiesOnField: info.maxOnField,
-    spawnInterval: info.spawnInterval,
-    bonusEvery: info.bonusEvery,
-    enemyHpMul: 0.55,
-    enemyDamageMul: 0.7,
-  });
+let battleCounter = 0;
+
+function battleTitle(launch: Launch): string {
+  if (launch.mode === 'campaign' && launch.level) return t('hud.level', { n: launch.level });
+  if (launch.mode === 'survival') return t('menu.survival');
+  return launch.customMap?.name ?? t('menu.editor');
 }
 
-export function App() {
-  const lang = useLang();
-  const [screen, setScreen] = useState<'menu' | 'battle'>('menu');
-  const [settings] = useState(loadSettings);
+export interface AppHooks {
+  onEvents?: (events: readonly GameEvent[]) => void;
+  onScreen?: (route: Route) => void;
+}
 
-  if (screen === 'battle') {
-    return (
-      <GameScreen
-        title={t('hud.level', { n: 1 })}
-        makeBattle={() => makeLevelBattle(1)}
-        settings={settings}
-        coop={false}
-        onFinish={() => setScreen('menu')}
-        onQuit={() => setScreen('menu')}
-      />
-    );
+export function App({ hooks }: { hooks?: AppHooks }) {
+  useLang();
+  const { settings } = useStore();
+  const [route, setRoute] = useState<Route>({ name: 'menu' });
+  const [ready, setReady] = useState(isReady());
+
+  useEffect(() => {
+    if (!ready) void initStore().then(() => setReady(true));
+  }, [ready]);
+
+  useEffect(() => {
+    hooks?.onScreen?.(route);
+    window.scrollTo(0, 0);
+  }, [route, hooks]);
+
+  const go = (r: Route) => setRoute(r);
+
+  if (!ready) return <div class="loading">{t('app.title')}</div>;
+
+  let screen;
+  switch (route.name) {
+    case 'menu':
+      screen = <MainMenu go={go} />;
+      break;
+    case 'campaign':
+      screen = <Campaign go={go} />;
+      break;
+    case 'hangar':
+      screen = <Hangar go={go} />;
+      break;
+    case 'tree':
+      screen = <TechTree go={go} nation={route.nation} />;
+      break;
+    case 'survival':
+      screen = <Survival go={go} />;
+      break;
+    case 'coop':
+      screen = <Coop go={go} />;
+      break;
+    case 'achievements':
+      screen = <Achievements go={go} />;
+      break;
+    case 'results':
+      screen = <Results summary={route.summary} go={go} />;
+      break;
+    case 'battle': {
+      const launch = route.launch;
+      const showTutorial =
+        !settings.tutorialSeen && launch.mode === 'campaign' && launch.level === 1;
+      screen = (
+        <GameScreen
+          key={`battle-${battleCounter}`}
+          title={battleTitle(launch)}
+          makeBattle={(): Battle =>
+            createBattle(getProfile(), launch, (Date.now() + ++battleCounter * 7919) >>> 0)
+          }
+          settings={settings}
+          coop={launch.tanks.length > 1}
+          tutorial={showTutorial}
+          onTutorialDone={() => updateSettings({ tutorialSeen: true })}
+          onEvents={hooks?.onEvents}
+          onFinish={(battle) => {
+            const summary = updateProfile((p) => processBattle(p, battle, launch));
+            go({ name: 'results', summary });
+          }}
+          onQuit={() => go(launch.mode === 'campaign' ? { name: 'campaign' } : { name: 'menu' })}
+        />
+      );
+      break;
+    }
+    default:
+      screen = (
+        <main class="page">
+          <div class="page__content narrow">
+            <p>{t('common.soon')}</p>
+            <button type="button" class="btn" onClick={() => go({ name: 'menu' })}>
+              {t('common.back')}
+            </button>
+          </div>
+        </main>
+      );
   }
 
   return (
-    <main class="screen">
-      <FieldCanvas />
-      <div class="menu">
-        <h1 class="menu__title">{t('app.title')}</h1>
-        <nav class="menu__buttons">
-          <button class="btn" type="button" onClick={() => setScreen('battle')}>
-            {t('menu.play')}
-          </button>
-        </nav>
-        <div class="menu__lang" role="group" aria-label={t('menu.language')}>
-          {LANGS.map((code) => (
-            <button
-              key={code}
-              type="button"
-              class={code === lang ? 'chip chip--active' : 'chip'}
-              aria-pressed={code === lang}
-              onClick={() => setLang(code)}
-            >
-              {code.toUpperCase()}
-            </button>
-          ))}
-        </div>
-        <p class="menu__version">{t('menu.version', { version: __APP_VERSION__ })}</p>
-      </div>
-    </main>
+    <>
+      {screen}
+      <ToastHost />
+      <PwaBanner />
+    </>
   );
 }

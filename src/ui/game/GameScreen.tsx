@@ -153,6 +153,9 @@ export function GameScreen(props: GameScreenProps) {
     };
   }, [battle, inputs]);
 
+  // Хук для e2e-проверок в режиме разработки.
+  if (import.meta.env.DEV) (window as unknown as { __battle?: Battle }).__battle = battle;
+
   const restart = () => {
     setPaused(false);
     setBattle(props.makeBattle());
