@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a3240"/>
+      <stop offset="1" stop-color="#14181f"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7a9a5a"/>
+      <stop offset="1" stop-color="#3c4f2b"/>
+    </linearGradient>
+    <radialGradient id="tur" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#86a865"/>
+      <stop offset="1" stop-color="#4d6838"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 276)">
+    <rect x="-150" y="-150" width="300" height="300" rx="34" fill="#000" opacity="0.25" transform="translate(10 14)"/>
+    <rect x="-150" y="-150" width="58" height="300" rx="20" fill="#23262b"/>
+    <rect x="92" y="-150" width="58" height="300" rx="20" fill="#23262b"/>
+    <g stroke="#3e434b" stroke-width="10">
+      <path d="M-145 -120h48M-145 -80h48M-145 -40h48M-145 0h48M-145 40h48M-145 80h48M-145 120h48"/>
+      <path d="M97 -120h48M97 -80h48M97 -40h48M97 0h48M97 40h48M97 80h48M97 120h48"/>
+    </g>
+    <rect x="-100" y="-132" width="200" height="264" rx="30" fill="url(#hull)"/>
+    <rect x="-16" y="-236" width="32" height="200" rx="6" fill="#3c4f2b"/>
+    <rect x="-24" y="-240" width="48" height="26" rx="6" fill="#3c4f2b"/>
+    <circle cx="0" cy="10" r="76" fill="url(#tur)" stroke="#2c3a20" stroke-width="6"/>
+    <circle cx="26" cy="34" r="20" fill="#3c4f2b"/>
+    <rect x="-82" y="104" width="164" height="14" rx="5" fill="#f3c64a"/>
+  </g>
+</svg>

@@ -566,3 +566,27 @@ body {
   transform: scale(0.94);
   filter: brightness(1.1);
 }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  padding: 10px 14px;
+  background: #262d38;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  font-size: 14px;
+}
+
+.btn--small {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 14px;
+}
